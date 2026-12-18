@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dossiers VCPD</title>
+    <!-- <link rel="stylesheet" type="text/css" href="style.css" /> -->
+    <style>
+      :root {
+        --pk-bg: #111311;
+        --pk-surface: #20231f;
+        --pk-line: #3a3b30;
+        --pk-text: #f5f0df;
+        --pk-muted: #aaa894;
+        --pk-green: #35923d;
+        --pk-focus: #f5d875;
+        --pk-radius: 12px;
+        --pk-pad: 16px;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        min-height: 100%;
+      }
+      html,
+      body {
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        width: 100%;
+        max-width: 345px;
+        min-height: 100vh;
+        margin: 0 auto;
+        overflow-x: hidden;
+        background-color: var(--pk-bg);
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      header {
+        background: #137534;
+        color: #fff !important;
+        padding: 12px 14px;
+      }
+      main {
+        padding: 12px 14px 28px;
+      }
+      /* .pk-screen {
+        padding-top: 16px;
+      } */
+      [hidden] {
+        display: none !important;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+        color: var(--pk-green);
+        font-size: 15px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+      }
+      .brand-mark {
+        display: grid;
+        width: 36px;
+        height: 36px;
+        place-items: center;
+        border: 1px solid var(--pk-green);
+        border-radius: 50%;
+        font-size: 11px;
+      }
+      .eyebrow {
+        margin-bottom: 7px;
+        color: var(--pk-green);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin-bottom: 9px;
+        font-size: 28px;
+        color: var(--pk-text);
+        line-height: 1.1;
+      }
+      h2 {
+        margin: 0 0 5px;
+        color: var(--pk-text);
+        font-size: 20px;
+      }
+      .nav-title:focus-visible,
+      .nav-title.pk-focus {
+        outline: 2px solid var(--pk-focus);
+        outline-offset: 3px;
+        border-radius: 4px;
+      }
+      .intro,
+      .note {
+        color: var(--pk-muted);
+      }
+      .photo {
+        display: block;
+        width: 100%;
+        height: 360px;
+        margin: 16px 0 12px;
+        border: 1px solid var(--pk-line);
+        border-radius: 5px;
+        background: var(--pk-surface);
+        object-fit: cover;
+      }
+      .profile-image:focus-visible,
+      .profile-image.pk-focus {
+        outline: 2px solid var(--pk-focus);
+        outline-offset: 3px;
+      }
+      .photo-count {
+        margin: 0 0 12px;
+        color: var(--pk-muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .case-note {
+        margin: 14px 0;
+        padding: 12px;
+        border-left: 3px solid var(--pk-green);
+        border-radius: 0 8px 8px 0;
+        background: var(--pk-surface);
+        color: var(--pk-muted);
+        font-size: 13px;
+      }
+      .case-note strong {
+        color: var(--pk-text);
+      }
+      .button-row {
+        display: flex;
+        gap: 9px;
+        margin: 10px 0;
+      }
+      .button-row button {
+        flex: 1;
+        padding: 11px 9px;
+        text-align: center;
+      }
+      .primary {
+        /* margin-top: 10px; */
+        background: linear-gradient(135deg, var(--pk-green), #3a743e);
+        color: #000;
+        font-weight: 600;
+        text-align: center;
+        border: none !important;
+        /* border: 1px solid #9ae6a4 !important; */
+        border-radius: 8px;
+        padding: 12px 0;
+        width: 100%;
+        font-size: 14px;
+      }
+      .secondary {
+        border: 1px solid var(--pk-line);
+        background: transparent;
+        text-align: center;
+        color: var(--pk-text);
+        border: none;
+      }
+      .stamp {
+        display: inline-block;
+        margin: 12px 0;
+        padding: 5px 9px;
+        border: 1px solid #d97467;
+        border-radius: 4px;
+        color: #ef9183;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        transform: rotate(-3deg);
+      }
+      .verdict {
+        margin: 18px 0;
+        padding: 16px;
+        border: 1px solid var(--pk-line);
+        border-radius: 12px;
+        background: var(--pk-surface);
+        text-align: center;
+      }
+      .verdict p {
+        margin: 8px 0;
+      }
+      .brand-mark {
+        flex: none;
+        object-fit: cover;
+      }
+      .brand-subtitle {
+        margin: 4px 0 0;
+        color: #000;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+      }
+      .game-status {
+        margin: 18px 0;
+        padding: 11px 12px;
+        border-left: 3px solid var(--pk-line);
+        background: var(--pk-surface);
+        color: var(--pk-muted);
+        font-size: 13px;
+      }
+      .game-status[data-state="online"] {
+        border-color: #537c56;
+        color: #b7d9a8;
+      }
+      .game-status[data-state="offline"] {
+        border-color: #765353;
+        color: #e6aaa1;
+      }
+      .case-list {
+        margin: 18px 0;
+      }
+      .case-group-title {
+        margin: 20px 0 9px;
+        color: var(--pk-green);
+        font-size: 14px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .case-row {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        margin: 8px 0;
+        padding: 12px;
+        border: 1px solid var(--pk-line);
+        border-radius: 8px;
+        background: var(--pk-surface);
+        color: var(--pk-text);
+        text-align: left;
+      }
+      .case-row:focus-visible,
+      .case-row.pk-focus {
+        outline: 2px solid var(--pk-focus);
+        outline-offset: 2px;
+      }
+      .case-avatar {
+        display: grid;
+        flex: none;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid var(--pk-line);
+        border-radius: 50%;
+        color: var(--pk-green);
+        font-size: 13px;
+        font-weight: 800;
+      }
+      .case-row-details {
+        display: flex;
+        flex: 1;
+        min-width: 0;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .case-row-details strong {
+        font-size: 15px;
+      }
+      .case-row-details > span {
+        overflow: hidden;
+        color: var(--pk-muted);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .case-row-status,
+      .case-status {
+        max-width: 92px;
+        padding: 5px 6px;
+        border: 1px solid #d97467;
+        border-radius: 4px;
+        color: #ef9183;
+        font-size: 10px;
+        font-weight: 800;
+        line-height: 1.25;
+        text-align: center;
+      }
+      .case-status {
+        display: inline-block;
+        max-width: none;
+        margin-bottom: 8px;
+      }
+      .dossier-heading h1 {
+        margin-top: 5px;
+      }
+      .dossier-photo {
+        height: 390px;
+        object-position: center top;
+      }
+      .portrait-placeholder {
+        display: flex;
+        height: 390px;
+        margin: 16px 0 12px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        border: 1px solid var(--pk-line);
+        border-radius: 8px;
+        background:
+          linear-gradient(
+            145deg,
+            transparent 48%,
+            #edc85b18 49%,
+            transparent 50%
+          ),
+          linear-gradient(
+            35deg,
+            transparent 48%,
+            #edc85b18 49%,
+            transparent 50%
+          ),
+          var(--pk-surface);
+        color: var(--pk-green);
+      }
+      .portrait-initials {
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .portrait-caption,
+      .meta-label {
+        color: var(--pk-muted);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .case-summary {
+        margin: 14px 0;
+        color: var(--pk-text);
+        line-height: 1.45;
+      }
+      .case-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .meta-item {
+        min-width: 0;
+        padding: 10px;
+        border: 1px solid var(--pk-line);
+        border-radius: 8px;
+        background: var(--pk-surface);
+      }
+      .meta-item strong {
+        display: block;
+        margin-top: 6px;
+        color: var(--pk-text);
+        font-size: 13px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+      .security-note {
+        margin: 18px 0;
+        color: #d98d82;
+        font-size: 13px;
+        line-height: 1.4;
+      }
+      .back-button {
+        width: 100%;
+        margin-bottom: 8px;
+        padding: 9px 0;
+        text-align: left;
+      }
+      .home-section-title {
+        margin-top: 24px;
+      }
+      .duo-previews {
+        display: grid;
+        gap: 14px;
+        margin: 16px 0 20px;
+      }
+      .duo-preview {
+        min-width: 0;
+        padding: 11px;
+        border: 1px solid var(--pk-line);
+        border-radius: 10px;
+        background: var(--pk-surface);
+      }
+      .duo-preview h2 {
+        font-size: 17px;
+        line-height: 1.25;
+      }
+      .duo-subtitle {
+        margin: 0 0 10px;
+        color: var(--pk-muted);
+        font-size: 12px;
+      }
+      .duo-members {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .duo-member {
+        display: flex;
+        min-width: 0;
+        padding: 0;
+        flex-direction: column;
+        gap: 7px;
+        font: inherit;
+        border: 1px solid var(--pk-line);
+        border-radius: 7px;
+        overflow: hidden;
+        background: #111311;
+        color: var(--pk-text);
+        text-align: left;
+      }
+      .duo-member:focus-visible,
+      .duo-member.pk-focus {
+        outline: 2px solid var(--pk-focus);
+        outline-offset: 2px;
+      }
+      .duo-photo,
+      .duo-portrait-placeholder {
+        display: grid;
+        width: 100%;
+        height: 230px;
+        place-items: center;
+        border: 0;
+        background-color: var(--pk-bg);
+        object-fit: cover;
+        object-position: center top;
+      }
+      .duo-portrait-placeholder {
+        background:
+          linear-gradient(
+            145deg,
+            transparent 48%,
+            #edc85b18 49%,
+            transparent 50%
+          ),
+          linear-gradient(
+            35deg,
+            transparent 48%,
+            #edc85b18 49%,
+            transparent 50%
+          ),
+          var(--pk-bg);
+        color: var(--pk-green);
+        font-size: 30px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+      .duo-member-name {
+        min-height: 34px;
+        padding: 0 7px 7px;
+        font-size: 13px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+      .related-button {
+        width: 100%;
+        margin: 8px 0;
+        padding: 12px;
+        /* border: 1px solid var(--pk-line);
+        border-radius: 7px;
+        background: var(--pk-surface);
+        text-align: left; */
+      }
+    </style>
+  </head>
+  <body>
+    <header class="brand">
+      <img src="images/vcpd.webp" alt="Logo VCPD" class="brand-mark" />
+      <div>
+        <span>VICE CITY POLICE DEPT.</span>
+        <p class="brand-subtitle">TERMINAL DE CONSULTATION</p>
+      </div>
+    </header>
+
+    <main class="pk-screen">
+      <section data-screen="welcome">
+        <p class="eyebrow">Session non autorisée</p>
+        <h1 class="nav-title" tabindex="0">Base des avis de recherche</h1>
+        <p class="intro">
+          Cette copie locale contient des dossiers actifs et des archives.
+          L'appareil utilisé pour la consulter n'est pas répertorié dans le
+          système VCPD.
+        </p>
+        <!-- <div class="game-status" id="game-status" role="status">
+          Vérification de la connexion au jeu…
+        </div> -->
+        <h2 class="home-section-title nav-title" tabindex="0" autofocus>
+          Dernière à la une
+        </h2>
+        <p class="intro">
+          Faites défiler les aperçus, puis sélectionnez un membre pour ouvrir sa
+          fiche.
+        </p>
+        <div id="duo-previews" class="duo-previews"></div>
+        <button class="primary" data-go="list">
+          Parcourir tous les dossiers
+        </button>
+      </section>
+
+      <section data-screen="list" hidden>
+        <p class="eyebrow">Base locale · accès miroir</p>
+        <h1 class="nav-title" tabindex="0">Dossiers disponibles</h1>
+        <p class="intro">
+          Consultation enregistrée à <strong id="game-time">--:--</strong>,
+          heure du jeu.
+        </p>
+        <div id="case-list" class="case-list"></div>
+        <p class="security-note">
+          Attention : l'accès à ces données a été signalé au poste.
+        </p>
+        <button class="primary" data-go="welcome">
+          Retour à l'écran d'accueil
+        </button>
+      </section>
+
+      <section data-screen="detail" hidden>
+        <button class="secondary back-button" id="detail-return">Retour</button>
+        <article class="dossier">
+          <div class="dossier-heading">
+            <p class="eyebrow" id="case-category"></p>
+            <span class="case-status" id="case-status"></span>
+            <h1 id="case-name" class="nav-title" tabindex="0"></h1>
+            <p class="intro" id="case-alias"></p>
+          </div>
+
+          <img
+            class="photo dossier-photo profile-image"
+            id="case-photo"
+            alt=""
+            tabindex="0"
+            hidden
+          />
+          <div
+            class="portrait-placeholder profile-image"
+            id="case-placeholder"
+            tabindex="0"
+            hidden
+          >
+            <span class="portrait-initials" id="case-initials"></span>
+            <span class="portrait-caption">PORTRAIT ABSENT DE LA COPIE</span>
+          </div>
+
+          <p class="photo-count" id="photo-count" hidden></p>
+          <div class="button-row gallery-controls" id="gallery-controls" hidden>
+            <button class="secondary" data-photo-step="-1">
+              Photo précédente
+            </button>
+            <button class="secondary" data-photo-step="1">
+              Photo suivante
+            </button>
+          </div>
+
+          <p class="case-summary" id="case-summary"></p>
+          <div class="case-meta">
+            <div class="meta-item">
+              <span class="meta-label">Signalement</span>
+              <strong id="case-description"></strong>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Dernier indice</span>
+              <strong id="case-last-seen"></strong>
+            </div>
+          </div>
+          <div class="case-note">
+            <strong>Note interne :</strong>
+            <span id="case-note"></span>
+          </div>
+          <p class="security-note">
+            Copie non officielle. Certaines informations peuvent être
+            incomplètes ou obsolètes.
+          </p>
+          <button
+            class="primary related-button"
+            id="related-case"
+            type="button"
+            hidden
+          ></button>
+        </article>
+        <button
+          class="primary back-button"
+          data-go="list"
+          style="text-align: center !important"
+        >
+          Retour aux dossiers
+        </button>
+      </section>
+    </main>
+
+    <script>
+      const dossiers = [
+        {
+          id: "jason",
+          name: "Jason Duval",
+          initials: "JD",
+          category: "Cible prioritaire · dossier VC-0412",
+          status: "RECHERCHÉ",
+          alias: "Alias signalé : J",
+          summary:
+            "Des rapports fragmentaires le relient à plusieurs braquages organisés. Le dossier semble avoir été consulté depuis un appareil non autorisé.",
+          description: "Homme adulte · déplacements fréquents",
+          lastSeen: "Leonida · localisation non confirmée",
+          note: "Les enquêteurs le décrivent comme calme sous pression. Toute association avec Lucia Caminos doit être vérifiée.",
+          priority: true,
+          partnerId: "lucia",
+          gallery: ["images/jason/01.jpg"],
+        },
+        {
+          id: "lucia",
+          name: "Lucia Caminos",
+          initials: "LC",
+          category: "Cible prioritaire · dossier VC-0413",
+          status: "RECHERCHÉE",
+          alias: "Alias signalé : Lu",
+          summary:
+            "Suspectée de coordonner des opérations avec Jason Duval. Plusieurs éléments du dossier sont manquants dans cette copie.",
+          description: "Femme adulte · profil à confirmer",
+          lastSeen: "Leonida · localisation non confirmée",
+          note: "Ne pas approcher seule. Les notes suggèrent une préparation méthodique et une forte capacité d'adaptation.",
+          priority: true,
+          partnerId: "jason",
+          gallery: ["images/lucia/01.jpg"],
+        },
+        {
+          id: "cat",
+          name: "Freddie",
+          initials: "FR",
+          category: "Archive locale · dossier 06-24",
+          status: "À IDENTIFIER",
+          alias: "Alias : Le Chat",
+          summary:
+            "Suspect principal d'une série de vols de câbles, de papiers et de cœurs.",
+          description: "Petit gabarit · fourrure tigrée",
+          lastSeen: "Près des cartons et des chaussures",
+          note: "Mord les câbles, les papiers, les cartons, les voitures, les chaussures… et probablement votre cœur.",
+          priority: false,
+          partnerId: "partner",
+          gallery: [
+            "images/chat/20251208_134241.jpg",
+            "images/chat/20260101_153055.jpg",
+            "images/chat/20261031_101336.jpg",
+            "images/chat/20261127_230628.jpg",
+            "images/chat/20260925_011009.jpg",
+          ],
+        },
+        {
+          id: "partner",
+          name: "Coralie Pages",
+          initials: "CP",
+          category: "Archive locale · dossier 06-25",
+          status: "COMPLICE PRÉSUMÉE",
+          alias: "Alias : Cook",
+          summary:
+            "Soupçonnée d'avoir fourni des substances dans l'hôpital psychiatrique de Vice City.",
+          description: "Sourire rassurant · intentions à vérifier",
+          lastSeen: "Hôpital de Vice City",
+          note: "Aurait agi par amour. Ne vous fiez pas à son joli sourire : une certaine folie pourrait se cacher derrière.",
+          priority: false,
+          partnerId: "cat",
+          gallery: [
+            "images/elle/20260829_042836.jpg",
+            "images/elle/20261017_174328.jpg",
+            "images/elle/20261101_075923.jpg",
+            "images/elle/20261101_075934.jpg",
+            "images/elle/20261017_222100.jpg",
+          ],
+        },
+      ];
+
+      const duos = [
+        {
+          title: "Jason Duval & Lucia Caminos",
+          subtitle: "Cibles prioritaires · VC-0412 / VC-0413",
+          members: ["jason", "lucia"],
+        },
+        {
+          title: "Freddie & Coralie Pages",
+          subtitle: "Archives locales · 06-24 / 06-25",
+          members: ["cat", "partner"],
+        },
+      ];
+
+      const galleryIndex = Object.fromEntries(
+        dossiers.map((dossier) => [dossier.id, 0]),
+      );
+      let activeDossier = null;
+      let returnScreen = "welcome";
+
+      function showScreen(name) {
+        const autofocusTarget =
+          name === "welcome"
+            ? document.querySelector(".home-section-title")
+            : name === "list"
+              ? document.querySelector(".case-row")
+              : document.querySelector('[data-screen="detail"] .back-button');
+        document.querySelectorAll("[autofocus]").forEach((element) => {
+          element.removeAttribute("autofocus");
+        });
+        document.querySelectorAll("[data-screen]").forEach((section) => {
+          section.hidden = section.dataset.screen !== name;
+        });
+        autofocusTarget?.setAttribute("autofocus", "");
+        window.scrollTo(0, 0);
+
+        if (name === "list") {
+          requestAnimationFrame(() =>
+            document.querySelector(".case-row")?.focus(),
+          );
+        } else if (name === "detail") {
+          requestAnimationFrame(() =>
+            document
+              .querySelector('[data-screen="detail"] .back-button')
+              ?.focus(),
+          );
+        }
+      }
+
+      function makeCaseRow(dossier) {
+        const button = document.createElement("button");
+        button.className = "case-row";
+        button.type = "button";
+        button.setAttribute("aria-label", `Ouvrir le dossier ${dossier.name}`);
+        button.addEventListener("click", () => openDossier(dossier.id));
+
+        const initials = document.createElement("span");
+        initials.className = "case-avatar";
+        initials.textContent = dossier.initials;
+
+        const details = document.createElement("span");
+        details.className = "case-row-details";
+
+        const name = document.createElement("strong");
+        name.textContent = dossier.name;
+        const category = document.createElement("span");
+        category.textContent = dossier.category;
+        details.append(name, category);
+
+        const status = document.createElement("span");
+        status.className = "case-row-status";
+        status.textContent = dossier.status;
+        button.append(initials, details, status);
+        return button;
+      }
+
+      function makeDuoPreview(duo) {
+        const card = document.createElement("article");
+        card.className = "duo-preview";
+
+        const heading = document.createElement("h2");
+        heading.className = "nav-title";
+        heading.tabIndex = 0;
+        heading.textContent = duo.title;
+        const subtitle = document.createElement("p");
+        subtitle.className = "duo-subtitle";
+        subtitle.textContent = duo.subtitle;
+        card.append(heading, subtitle);
+
+        const members = document.createElement("div");
+        members.className = "duo-members";
+        for (const id of duo.members) {
+          const dossier = dossiers.find((entry) => entry.id === id);
+          if (!dossier) continue;
+
+          const button = document.createElement("button");
+          button.className = "duo-member";
+          button.type = "button";
+          button.setAttribute(
+            "aria-label",
+            `Ouvrir le dossier ${dossier.name}`,
+          );
+          button.addEventListener("click", () => openDossier(dossier.id));
+
+          if (dossier.gallery.length) {
+            const image = document.createElement("img");
+            image.className = "duo-photo";
+            image.src = dossier.gallery[0];
+            image.alt = `Aperçu de ${dossier.name}`;
+            button.appendChild(image);
+          } else {
+            const portrait = document.createElement("span");
+            portrait.className = "duo-portrait-placeholder";
+            portrait.textContent = dossier.initials;
+            button.appendChild(portrait);
+          }
+
+          const name = document.createElement("span");
+          name.className = "duo-member-name";
+          name.textContent = dossier.name;
+          button.appendChild(name);
+          members.appendChild(button);
+        }
+        card.appendChild(members);
+        return card;
+      }
+
+      function renderDuoPreviews() {
+        const previews = document.getElementById("duo-previews");
+        previews.replaceChildren(...duos.map(makeDuoPreview));
+      }
+
+      function renderCaseList() {
+        const list = document.getElementById("case-list");
+        list.replaceChildren();
+
+        for (const [title, priority] of [
+          ["Cibles prioritaires", true],
+          ["Archives locales", false],
+        ]) {
+          const group = dossiers.filter(
+            (dossier) => dossier.priority === priority,
+          );
+          const heading = document.createElement("h2");
+          heading.className = "case-group-title nav-title";
+          heading.tabIndex = 0;
+          heading.textContent = title;
+          list.appendChild(heading);
+          group.forEach((dossier) => list.appendChild(makeCaseRow(dossier)));
+        }
+      }
+
+      function updatePhoto() {
+        const photos = activeDossier.gallery;
+        const image = document.getElementById("case-photo");
+        const placeholder = document.getElementById("case-placeholder");
+        const count = document.getElementById("photo-count");
+        const controls = document.getElementById("gallery-controls");
+
+        if (!photos.length) {
+          image.hidden = true;
+          placeholder.hidden = false;
+          count.hidden = true;
+          controls.hidden = true;
+          return;
+        }
+
+        const index = galleryIndex[activeDossier.id];
+        image.src = photos[index];
+        image.alt = `Photo ${index + 1} de ${activeDossier.name}`;
+        image.hidden = false;
+        placeholder.hidden = true;
+        count.textContent = `Photo ${index + 1} sur ${photos.length}`;
+        count.hidden = photos.length < 2;
+        controls.hidden = photos.length < 2;
+      }
+
+      function openDossier(id) {
+        activeDossier = dossiers.find((dossier) => dossier.id === id);
+        if (!activeDossier) return;
+        const currentScreen = document.querySelector(
+          "[data-screen]:not([hidden])",
+        )?.dataset.screen;
+        if (currentScreen && currentScreen !== "detail") {
+          returnScreen = currentScreen;
+        }
+
+        document.getElementById("case-category").textContent =
+          activeDossier.category;
+        document.getElementById("case-status").textContent =
+          activeDossier.status;
+        document.getElementById("case-name").textContent = activeDossier.name;
+        document.getElementById("case-alias").textContent = activeDossier.alias;
+        document.getElementById("case-initials").textContent =
+          activeDossier.initials;
+        document.getElementById("case-summary").textContent =
+          activeDossier.summary;
+        document.getElementById("case-description").textContent =
+          activeDossier.description;
+        document.getElementById("case-last-seen").textContent =
+          activeDossier.lastSeen;
+        document.getElementById("case-note").textContent = activeDossier.note;
+        const relatedCase = dossiers.find(
+          (dossier) => dossier.id === activeDossier.partnerId,
+        );
+        const relatedButton = document.getElementById("related-case");
+        relatedButton.hidden = !relatedCase;
+        if (relatedCase) {
+          relatedButton.textContent = `Consulter le dossier associé : ${relatedCase.name}`;
+        }
+        updatePhoto();
+        showScreen("detail");
+      }
+
+      async function syncGameClock() {
+        const status = document.getElementById("game-status");
+        const time = document.getElementById("game-time");
+        const phoneApi = window.phone;
+
+        if (!phoneApi || typeof phoneApi.call !== "function") {
+          status.textContent = "APERÇU LOCAL · jeu non connecté";
+          status.dataset.state = "offline";
+          return;
+        }
+
+        status.textContent = "Connexion au système VCPD…";
+        try {
+          const clock = await phoneApi.call("clock");
+          if (
+            !clock ||
+            !Number.isInteger(clock.hour) ||
+            !Number.isInteger(clock.minute)
+          ) {
+            throw new Error("L'heure du jeu est indisponible.");
+          }
+          const hour = String(clock.hour).padStart(2, "0");
+          const minute = String(clock.minute).padStart(2, "0");
+          time.textContent = `${hour}:${minute}`;
+          status.textContent = `Connexion au jeu active · ${hour}:${minute}`;
+          status.dataset.state = "online";
+        } catch (error) {
+          status.textContent = "Connexion au jeu indisponible";
+          status.dataset.state = "offline";
+          status.title = error instanceof Error ? error.message : String(error);
+        }
+      }
+
+      document.querySelectorAll("[data-go]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.go === "list") renderCaseList();
+          showScreen(button.dataset.go);
+        });
+      });
+
+      document.getElementById("detail-return").addEventListener("click", () => {
+        showScreen(returnScreen);
+      });
+
+      document.querySelectorAll("[data-photo-step]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const photos = activeDossier?.gallery;
+          if (!photos?.length) return;
+          galleryIndex[activeDossier.id] =
+            (galleryIndex[activeDossier.id] +
+              Number(button.dataset.photoStep) +
+              photos.length) %
+            photos.length;
+          updatePhoto();
+        });
+      });
+
+      document.getElementById("related-case").addEventListener("click", () => {
+        if (activeDossier?.partnerId) openDossier(activeDossier.partnerId);
+      });
+
+      renderDuoPreviews();
+      renderCaseList();
+      syncGameClock();
+    </script>
+  </body>
+</html>
